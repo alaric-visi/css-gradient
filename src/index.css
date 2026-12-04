@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 255 255 255;
+    --foreground: 10 10 10;
+    --muted: 245 245 245;
+    --muted-foreground: 100 100 100;
+    --border: 226 226 226;
+    --card: 250 250 250;
+    /* Ink/paper follow the page theme by default (dialogs); the preview area
+       overrides them with .tone-light / .tone-dark based on the gradient. */
+    --ink: 15 15 15;
+    --paper: 255 255 255;
+    --focus: var(--foreground);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 0 0 0;
+    --foreground: 250 250 250;
+    --muted: 23 23 23;
+    --muted-foreground: 163 163 163;
+    --border: 40 40 40;
+    --card: 12 12 12;
+    --ink: 255 255 255;
+    --paper: 0 0 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased transition-colors duration-300;
+    font-optical-sizing: auto;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-variant-ligatures: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .control-section {
+    @apply space-y-2.5;
+  }
+  .control-label {
+    @apply block text-label text-ink/80;
+  }
+  .control-btn {
+    @apply flex items-center justify-center rounded-lg border border-ink/15 bg-ink/5 text-xs font-semibold text-ink/80 transition-all duration-200 hover:border-ink/35 hover:bg-ink/10 hover:text-ink;
+  }
+  .control-btn.active,
+  .control-btn[aria-pressed='true'] {
+    @apply border-ink bg-ink text-paper shadow-[0_0_15px_rgb(var(--ink)/0.3)] hover:bg-ink/90 hover:text-paper;
+  }
+  .icon-btn {
+    @apply inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-ink/15 bg-ink/5 text-ink/70 transition-all duration-150 hover:border-ink/35 hover:bg-ink/10 hover:text-ink md:min-h-0 md:min-w-0 md:p-1.5;
+  }
+  .primary-btn {
+    @apply flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-paper shadow-lg transition-colors hover:bg-ink/90;
+  }
+  .header-btn {
+    @apply inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground;
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-foreground bg-foreground text-background hover:bg-foreground/85;
+  }
+  .gradient-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Shows transparency behind colours with alpha. */
+  .checkerboard {
+    background-color: #fff;
+    background-image: conic-gradient(#d4d4d4 25%, transparent 0 50%, #d4d4d4 0 75%, transparent 0);
+    background-size: 12px 12px;
+  }
+  .field-input {
+    @apply min-h-11 w-full min-w-0 rounded-md border border-ink/15 bg-ink/5 px-2 py-1.5 text-sm tabular-nums text-ink transition-colors focus:border-ink/50 md:min-h-0;
+  }
+  .card {
+    @apply rounded-2xl border border-border bg-card;
+  }
+}
+
+/* The header's spectrum strip draws itself once when the app opens. */
+@keyframes spectrum-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+.spectrum-strip {
+  transform-origin: left;
+  animation: spectrum-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms both;
+}
+
+/* A light-theme scope that works inside a dark page (used by the showcase). */
+.light-scope {
+  color-scheme: light;
+  --background: 255 255 255;
+  --foreground: 10 10 10;
+  --muted: 245 245 245;
+  --muted-foreground: 100 100 100;
+  --border: 226 226 226;
+  --card: 250 250 250;
+  --ink: 15 15 15;
+  --paper: 255 255 255;
+  --focus: var(--foreground);
+}
+
+/* Panel tones, chosen at runtime from the gradient's brightness. Kept outside @layer
+   because the class names are built dynamically (tone-${tone}), so Tailwind would purge them. */
+.tone-dark {
+  --ink: 255 255 255;
+  --paper: 0 0 0;
+  --focus: var(--ink);
+}
+.tone-light {
+  --ink: 15 15 15;
+  --paper: 255 255 255;
+  --focus: var(--ink);
+}
+
+/* Thin scrollbars that follow the current text colour. */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--ink) / 0.4) transparent;
+}
+.scrollbar-page {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--foreground) / 0.3) transparent;
+}
